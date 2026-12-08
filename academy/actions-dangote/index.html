@@ -245,6 +245,24 @@ body.offer-ended .promo-only{display:none !important;}
 @media (prefers-reduced-motion:reduce){ .rv{opacity:1; transform:none; transition:none;} }
 @media (max-width:979px){ .cert-grid.has-wide{display:flex; flex-direction:column; gap:0;} .cert-grid.has-wide > div:first-child{display:contents;} .cert-grid.has-wide h1{order:1;} .cert-grid.has-wide .sub{order:2;} .cert-grid.has-wide .window{order:3; margin-top:26px;} .cert-grid.has-wide .hero-cta{order:4;} .cert-grid.has-wide .promo{order:5;} .window.wide figcaption{display:none;} }
 @media (max-width:640px){ .window.wide{box-shadow:0 0 0 4px #fff, 0 0 0 5px var(--ink), 0 0 0 8px #fff, 0 0 0 9px var(--gold);} .window .play span{width:64px; height:64px;} .window .play span::before{border-left-width:18px; border-top-width:11px; border-bottom-width:11px; margin-left:5px;} .cert-grid.has-wide .window{margin:26px 9px 0;} }
+
+/* témoignages */
+.wall-sec{padding-top:clamp(40px,5vw,72px);}
+.wall{columns:4 240px; column-gap:18px;}
+.shot{display:block; width:100%; margin:0 0 18px; break-inside:avoid; padding:8px; background:#fff; border:1px solid var(--rule); box-shadow:0 18px 40px -30px rgba(14,30,61,.5); cursor:zoom-in; transition:transform .3s var(--ease), box-shadow .3s;}
+.shot img{width:100%; height:auto; border-radius:2px;}
+.shot:hover{transform:translateY(-3px); box-shadow:0 26px 50px -30px rgba(14,30,61,.6);}
+.wall-note{margin-top:14px; font-size:14px; color:var(--ink3); max-width:70ch;}
+@media (max-width:700px){
+  .wall{columns:auto; display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -18px; padding:0 18px 12px; -webkit-overflow-scrolling:touch;}
+  .shot{flex:0 0 72vw; margin:0; scroll-snap-align:center; align-self:flex-start;}
+}
+.lb{border:0; padding:0; background:transparent; max-width:min(560px,94vw); max-height:92vh; margin:auto;}
+.lb::backdrop{background:rgba(7,14,30,.85);}
+.lb img{max-height:88vh; width:auto; max-width:100%; display:block; margin:0 auto; border:6px solid #fff;}
+.lb-x{position:fixed; top:14px; right:18px; width:44px; height:44px; border-radius:50%; background:#fff; color:var(--ink); font-size:28px; line-height:1;}
+.swipe{display:none; font:600 14px var(--sans); color:var(--gold); margin:-18px 0 14px;}
+@media (max-width:700px){ .swipe{display:block;} }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -350,6 +368,34 @@ src="https://www.facebook.com/tr?id=2907317212987763&ev=PageView&noscript=1"
     </ol>
   </div>
 </section>
+
+<!-- 2b · TÉMOIGNAGES -->
+<section class="wall-sec">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Les messages de nos participants</h2>
+      <p class="lead">Des captures d'échanges WhatsApp avec des personnes accompagnées pendant la phase IPO : ouverture de compte, souscription, portefeuille. Les noms et les photos de profil sont masqués.</p>
+    </div>
+    <p class="swipe">13 captures · faites glisser pour voir la suite</p>
+    <div class="wall">
+        <button type="button" class="shot" data-full="temoignages/t12.jpg"><img src="temoignages/t12.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t06.jpg"><img src="temoignages/t06.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t07.jpg"><img src="temoignages/t07.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t10.jpg"><img src="temoignages/t10.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t09.jpg"><img src="temoignages/t09.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t11.jpg"><img src="temoignages/t11.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t05.jpg"><img src="temoignages/t05.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t02.jpg"><img src="temoignages/t02.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t01.jpg"><img src="temoignages/t01.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t03.jpg"><img src="temoignages/t03.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t04.jpg"><img src="temoignages/t04.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t08.jpg"><img src="temoignages/t08.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+        <button type="button" class="shot" data-full="temoignages/t13.jpg"><img src="temoignages/t13.jpg" alt="Capture d'un échange WhatsApp avec un participant" loading="lazy"></button>
+    </div>
+    <p class="wall-note">Chaque montant est propre à un participant. Ces captures illustrent l'accompagnement et ne préjugent pas de résultats futurs.</p>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Capture agrandie"><button type="button" class="lb-x" aria-label="Fermer">×</button><img alt=""></dialog>
 
 <!-- 3 · PROGRAMME -->
 <section class="prog" id="programme">
@@ -598,6 +644,14 @@ var PROMO_END = Date.UTC(2026,11,11,23,59,59) - 3600000;
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.classList.contains('seal')) countUp(); io.unobserve(e.target); } }); },{threshold:.15, rootMargin:'0px 0px -6% 0px'});
     els.forEach(function(el){ io.observe(el); });
   } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* témoignages : agrandir */
+  var lb=document.getElementById('lb');
+  if(lb && lb.showModal){
+    var li=lb.querySelector('img');
+    document.querySelectorAll('.shot').forEach(function(b){ b.addEventListener('click',function(){ li.src=b.dataset.full; lb.showModal(); }); });
+    lb.addEventListener('click',function(e){ if(e.target===lb || e.target.classList.contains('lb-x')) lb.close(); });
+  }
 
   /* barre mobile */
   var sticky=document.getElementById('sticky'), heroCta=document.getElementById('hero-cta');
