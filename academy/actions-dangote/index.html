@@ -110,7 +110,14 @@ body.offer-ended .promo-only{display:none !important;}
 
 /* fenêtre vidéo / portrait (comme le médaillon d'un billet) */
 .window{position:relative; margin:0 auto; width:100%; max-width:380px; aspect-ratio:4/5; border-radius:190px 190px 10px 10px; overflow:hidden; background:var(--navy); box-shadow:0 0 0 6px #fff, 0 0 0 7px var(--ink), 0 0 0 13px #fff, 0 0 0 14px var(--gold);}
-.window.wide{max-width:none; aspect-ratio:16/9; border-radius:10px;}
+.window.wide{max-width:none; aspect-ratio:16/9; border-radius:6px; box-shadow:0 0 0 6px #fff, 0 0 0 7px var(--ink), 0 0 0 13px #fff, 0 0 0 14px var(--gold), 0 40px 70px -40px rgba(14,30,61,.6);}
+.window.wide img,.window.wide video{object-fit:contain; background:#000;}
+.cert-grid.has-wide{grid-template-columns:1fr; gap:40px;}
+.cert-grid.has-wide .window{max-width:none;}
+.cert-grid.has-wide h1{max-width:20ch;}
+.promo-t s{white-space:nowrap;}
+.cert-grid.has-wide > div:first-child{display:grid; gap:0 56px; align-items:end;}
+@media (min-width:980px){ .cert-grid.has-wide > div:first-child{grid-template-columns:1.25fr 1fr;} .cert-grid.has-wide h1{grid-column:1/-1;} .cert-grid.has-wide .promo{grid-column:2; grid-row:2/4; margin-top:22px; align-self:start;} }
 .window img,.window video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top;}
 .window figcaption{position:absolute; left:0; right:0; bottom:0; padding:40px 18px 16px; background:linear-gradient(180deg,transparent,rgba(14,30,61,.85)); color:#fff; font:600 15px var(--sans); text-align:center;}
 .window .play{position:absolute; inset:0; display:grid; place-items:center; background:rgba(14,30,61,.18);}
@@ -236,6 +243,8 @@ body.offer-ended .promo-only{display:none !important;}
 .rv{opacity:0; transform:translateY(14px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
 .rv.in{opacity:1; transform:none;}
 @media (prefers-reduced-motion:reduce){ .rv{opacity:1; transform:none; transition:none;} }
+@media (max-width:979px){ .cert-grid.has-wide{display:flex; flex-direction:column; gap:0;} .cert-grid.has-wide > div:first-child{display:contents;} .cert-grid.has-wide h1{order:1;} .cert-grid.has-wide .sub{order:2;} .cert-grid.has-wide .window{order:3; margin-top:26px;} .cert-grid.has-wide .hero-cta{order:4;} .cert-grid.has-wide .promo{order:5;} .window.wide figcaption{display:none;} }
+@media (max-width:640px){ .window.wide{box-shadow:0 0 0 4px #fff, 0 0 0 5px var(--ink), 0 0 0 8px #fff, 0 0 0 9px var(--gold);} .window .play span{width:64px; height:64px;} .window .play span::before{border-left-width:18px; border-top-width:11px; border-bottom-width:11px; margin-left:5px;} .cert-grid.has-wide .window{margin:26px 9px 0;} }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -490,7 +499,7 @@ var WHATSAPP_NUMBER = '22791340905';
 // Vidéo de présentation : mettez le fichier dans le dossier videos/ de cette page.
 // src = la vidéo, poster = la miniature, vertical = true si filmée au téléphone (9:16).
 // Tant que src est vide, la photo d'Amadou s'affiche à la place.
-var VIDEO = { src: '', poster: '', vertical: true };
+var VIDEO = { src: 'videos/presentation.mp4', poster: 'videos/presentation.jpg', vertical: false };
 
 // Prix promo et prix normal (FCFA). PRICE = null pour afficher « Tarif sur WhatsApp ».
 var PRICE = 10400;
@@ -573,9 +582,9 @@ var PROMO_END = Date.UTC(2026,11,11,23,59,59) - 3600000;
   /* vidéo */
   var stage=document.getElementById('stage');
   if(VIDEO.src){
-    if(!VIDEO.vertical) stage.classList.add('wide');
+    if(!VIDEO.vertical){ stage.classList.add('wide'); stage.parentNode.classList.add('has-wide'); }
     stage.innerHTML='<video src="'+VIDEO.src+'"'+(VIDEO.poster?' poster="'+VIDEO.poster+'"':'')+' playsinline preload="metadata" aria-label="Amadou Rouga présente la formation"></video>'+
-      '<button type="button" class="play" aria-label="Lire la vidéo de présentation"><span></span></button><figcaption>Regardez la présentation</figcaption>';
+      '<button type="button" class="play" aria-label="Lire la vidéo de présentation"><span></span></button><figcaption>Regardez la présentation de la formation</figcaption>';
     var v=stage.querySelector('video'), p=stage.querySelector('.play');
     p.addEventListener('click',function(){ stage.classList.add('playing'); v.controls=true; var r=v.play(); if(r&&r.catch) r.catch(function(){}); });
     v.addEventListener('ended',function(){ stage.classList.remove('playing'); v.controls=false; });
