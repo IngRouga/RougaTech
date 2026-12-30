@@ -1,0 +1,57 @@
+/* ROUGATECH — positionnement B2B (accueil). Chargé après home.css, avant home-fx.css. */
+
+/* Haut de page : ligne de preuve */
+.hero-proof{margin-top:22px; font-size:15px; color:rgba(255,255,255,.72); max-width:52ch;}
+
+/* En-tête : bouton secondaire « Réserver un appel » */
+.main-nav .nav-call{display:none;}
+.btn-call{box-shadow:inset 0 0 0 1.5px var(--line); color:var(--ink); background:transparent;}
+.btn-call:hover{box-shadow:inset 0 0 0 1.5px var(--ink);}
+body.on-hero .btn-call{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35); color:#fff;}
+body.on-hero .btn-call:hover{box-shadow:inset 0 0 0 1.5px #fff;}
+@media (max-width:1240px){ .header-right .btn-call{display:none;} }
+@media (max-width:1000px){ .main-nav .nav-call{display:block;} }
+
+/* Problèmes que nous résolvons : 6 cartes */
+.need-grid.need-six{grid-template-columns:repeat(3,1fr);}
+.need .need-fix{color:var(--ink-2); font-size:16px; padding-left:20px; position:relative;}
+.need .need-fix::before{content:''; position:absolute; left:0; top:.55em; width:10px; height:2px; background:var(--blue);}
+@media (max-width:1000px){ .need-grid.need-six{grid-template-columns:1fr 1fr;} }
+@media (max-width:560px){ .need-grid.need-six{grid-template-columns:1fr;} }
+
+/* Quatre divisions : grille 2 × 2 */
+.svc-grid.svc-four{grid-template-columns:repeat(2,1fr);}
+.svc-grid.svc-four .svc, .svc-grid.svc-four .svc + .svc{padding:44px 40px 48px 0; border-left:0;}
+.svc-grid.svc-four .svc:nth-child(even){padding-left:40px; padding-right:0; border-left:1px solid rgba(255,255,255,.18);}
+.svc-grid.svc-four .svc:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18);}
+.svc-grid.svc-four .svc h3{font-size:clamp(28px,2.8vw,38px);}
+.svc-pb{margin:4px 0 10px; display:flex; flex-direction:column;}
+.svc-pb > div{padding:14px 0; border-bottom:1px solid rgba(255,255,255,.12); display:grid; grid-template-columns:104px 1fr; gap:16px; align-items:baseline;}
+.svc-pb dt{font-size:13.5px; font-weight:700; color:var(--saffron);}
+.svc-pb dd{margin:0; font-size:16.5px; color:rgba(255,255,255,.86);}
+@media (max-width:860px){
+  .svc-grid.svc-four{grid-template-columns:1fr;}
+  .svc-grid.svc-four .svc, .svc-grid.svc-four .svc + .svc, .svc-grid.svc-four .svc:nth-child(even){padding:36px 0; border-left:0;}
+  .svc-grid.svc-four .svc + .svc{border-top:1px solid rgba(255,255,255,.18);}
+}
+@media (max-width:480px){ .svc-pb > div{grid-template-columns:1fr; gap:4px;} }
+
+/* Secteurs */
+#secteurs .aud-ref{font-size:14px; color:var(--ink-3);}
+#secteurs .aud-link{display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--blue); margin-top:auto; padding-top:4px;}
+#secteurs .aud-link .arr{width:16px; height:16px; transition:transform .2s;}
+#secteurs .aud-link:hover .arr{transform:translateX(3px);}
+#secteurs .svc-more{color:var(--ink-2);}
+#secteurs .svc-more a{color:var(--ink);}
+
+/* Formulaire de devis : listes déroulantes */
+#contact-form select{width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--mist); border:1.5px solid transparent; border-radius:12px; padding:13px 40px 13px 14px; -webkit-appearance:none; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6478' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:16px; cursor:pointer;}
+#contact-form select:focus{outline:none; background-color:#fff; border-color:var(--blue); box-shadow:0 0 0 4px rgba(31,94,255,.15);}
+#contact-form .field-row-1{grid-template-columns:1fr 1fr;}
+@media (max-width:560px){ #contact-form .field-row-1{grid-template-columns:1fr;} }
+
+/* Mobile : le chiffre « +10 » suit juste après, la ligne de preuve est donc masquée ; bouton secondaire lisible sur le mur d'images */
+@media (max-width:1000px){
+  .hero-proof{display:none;}
+  .hero-x .hero-ctas .btn-ghost{background:rgba(7,15,34,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);}
+}
